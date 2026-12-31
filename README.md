@@ -24,7 +24,7 @@
 - [Jupyter Notebook](notebooks/Netflix_Data_Analysis.ipynb)
 - [Project Report](documentation/Netflix_Project_Report.pdf)
 - [All Visualizations](visualizations/Netflix_Data_EDA.pdf)
-- [Cleaned Dataset Preview](previews/cleaned_netflix_titles.html)
+- [Cleaned Dataset Preview](https://karthik11-coder.github.io/Netflix-Data-Analytics/previews/cleaned_netflix_titles.html)
 
 ---
 
