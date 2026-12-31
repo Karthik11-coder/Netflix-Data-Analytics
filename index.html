@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Movies and TV Shows - Data Analysis</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1120;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 45px 22px;
+}
+
+header {
+    text-align: center;
+    padding: 55px 25px;
+    background: linear-gradient(135deg, #450a0a, #7f1d1d, #991b1b);
+    border-radius: 18px;
+    margin-bottom: 30px;
+    border: 1px solid #b91c1c;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #fecaca;
+    font-size: 16px;
+}
+
+.tag {
+    display: inline-block;
+    background: #1e293b;
+    color: #fca5a5;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin: 5px;
+    border: 1px solid #7f1d1d;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.notebook {
+    background: #2563eb;
+    color: white;
+}
+
+.report {
+    background: #7c3aed;
+    color: white;
+}
+
+.github {
+    background: #334155;
+    color: white;
+}
+
+section {
+    background: #111c30;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    border: 1px solid #24344d;
+}
+
+h2 {
+    color: #f87171;
+    font-size: 23px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #293750;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #fca5a5;
+    margin: 15px 0 8px;
+}
+
+p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+.card h3 {
+    color: #f87171;
+    margin-top: 0;
+}
+
+.card p {
+    font-size: 14px;
+    margin: 0;
+}
+.card img {
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card img:hover {
+    transform: scale(1.02);
+}
+
+code {
+    color: #fca5a5;
+    background: #1e293b;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #080f1e;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.workflow {
+    background: #0b1324;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+.step {
+    background: #1e293b;
+    padding: 12px;
+    margin: 8px auto;
+    max-width: 450px;
+    border-radius: 8px;
+    color: #fca5a5;
+    border: 1px solid #334155;
+    font-weight: 600;
+}
+
+.arrow {
+    color: #64748b;
+    font-size: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    border-top: 1px solid #24344d;
+    margin-top: 30px;
+    color: #94a3b8;
+}
+
+footer strong {
+    color: #f87171;
+    font-size: 18px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<header>
+    <h1>🎬 Netflix Movies and TV Shows</h1>
+    <p>Exploratory Data Analysis Using Python</p>
+
+    <br>
+
+    <span class="tag">Python</span>
+    <span class="tag">Pandas</span>
+    <span class="tag">NumPy</span>
+    <span class="tag">Matplotlib</span>
+    <span class="tag">Seaborn</span>
+    <span class="tag">EDA</span>
+
+    <!-- PROJECT LINKS -->
+    <div class="buttons">
+
+        <a class="btn notebook" href="https://github.com/Karthik11-coder/Netflix-Data-Analytics/blob/main/notebooks/Netflix_Data_Analysis.ipynb">📓 View Jupyter File</a>
+
+        <a class="btn report" href="./documentation/Netflix_Project_Report.pdf">📄 View Project Report</a>
+
+        <a class="btn github" href="https://github.com/Karthik11-coder/Netflix-Data-Analytics">💻 View Repository</a>
+
+    </div>
+</header>
+
+<!-- PROJECT OVERVIEW -->
+<section>
+    <h2>📌 Project Overview</h2>
+
+    <p>
+        This project analyzes the Netflix Movies and TV Shows
+        dataset using Python and its popular data analysis libraries.
+    </p>
+
+    <p>
+        The main objective is to understand content distribution,
+        genres, ratings, countries, release years, movie durations
+        and other useful patterns in the Netflix catalogue.
+    </p>
+
+    <p>
+        Through Exploratory Data Analysis (EDA), raw Netflix
+        catalogue data is transformed into meaningful information
+        using data cleaning, analysis and visualization techniques.
+    </p>
+    
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section>
+    <h2>📊 Netflix Dashboard Preview</h2>
+
+    <p>
+        An overview of Netflix content analysis through
+        interactive-style data visualizations.
+    </p>
+
+    <img
+        src="./visualizations/00_netflix_dashboard.png"
+        alt="Netflix Data Analysis Dashboard"
+        style="width:100%; border-radius:12px;
+        border:1px solid #334155; margin-top:15px;"
+    >
+
+    <p style="margin-top:15px;">
+        <a href="./visualizations/Netflix_Data_EDA.pdf">
+           ➜ View Complete EDA Visualizations (PDF)
+        </a>
+    </p>
+</section>
+
+<!-- DATASET -->
+<section>
+    <h2>📂 Dataset Information</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>📁 Dataset</h3>
+            <p>Netflix Movies and TV Shows</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Original Records</h3>
+            <p>8,807 Rows</p>
+        </div>
+
+        <div class="card">
+            <h3>📋 Original Columns</h3>
+            <p>12 Columns</p>
+        </div>
+
+        <div class="card">
+            <h3>📄 File Format</h3>
+            <p>CSV (Comma Separated Values)</p>
+        </div>
+
+    </div>
+
+<h3>Dataset Source</h3>
+
+<p>
+    <a href="https://www.kaggle.com/datasets/shivamb/netflix-shows">
+       ➜ Netflix Movies and TV Shows Dataset - Kaggle
+    </a>
+</p>
+
+<h3>Cleaned Dataset Preview</h3>
+
+<p>
+    View the cleaned Netflix dataset in an interactive
+    HTML table format.
+</p>
+
+<p>
+    <a href="./previews/cleaned_netflix_titles.html"
+       target="_blank">
+       ➜ View Cleaned Dataset Table
+    </a>
+</p>
+</section>
+
+
+<!-- TECHNOLOGIES -->
+<section>
+    <h2>🛠️ Technologies Used</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>🐍 Python</h3>
+            <p>Programming language for data analysis.</p>
+        </div>
+
+        <div class="card">
+            <h3>🐼 Pandas</h3>
+            <p>Data loading, cleaning and manipulation.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔢 NumPy</h3>
+            <p>Numerical operations and calculations.</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Matplotlib</h3>
+            <p>Data visualization and charts.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎨 Seaborn</h3>
+            <p>Statistical data visualization.</p>
+        </div>
+
+        <div class="card">
+            <h3>💻 Development Tools</h3>
+            <p>Jupyter Notebook and VS Code.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECT STRUCTURE -->
+<section>
+    <h2>📁 Project Structure</h2>
+
+<pre>
+Netflix_Data_Analysis/
+│
+├── dataset/
+│   ├── netflix_titles.csv
+│   └── cleaned_netflix.csv
+│
+├── notebooks/
+│   └── Netflix_Data_Analysis.ipynb
+│
+├── visualizations/
+│   ├── 00_netflix_dashboard.png
+│   ├── 01_release_year_distribution.png
+│   ├── 02_content_type.png
+│   ├── 03_rating_by_type.png
+│   └── Netflix_Data_EDA.pdf
+│
+├── documentation/
+│   ├── Netflix_Project_Report.docx
+│   └── Netflix_Project_Report.pdf
+│
+├── previews/
+│   └── cleaned_netflix_titles.html
+│
+├── index.html
+└── README.md
+</pre>
+</section>
+
+<!-- WORKFLOW -->
+<section>
+    <h2>⚙️ Project Workflow</h2>
+
+    <div class="workflow">
+
+        <div class="step">1. 📥 Dataset Collection</div>
+        <div class="arrow">⬇</div>
+
+        <div class="step">2. 📂 Data Loading</div>
+        <div class="arrow">⬇</div>
+
+        <div class="step">3. 🔍 Data Exploration</div>
+        <div class="arrow">⬇</div>
+
+        <div class="step">4. 🧹 Data Cleaning</div>
+        <div class="arrow">⬇</div>
+
+        <div class="step">5. 📊 Exploratory Data Analysis</div>
+        <div class="arrow">⬇</div>
+
+        <div class="step">6. 📈 Data Visualization</div>
+        <div class="arrow">⬇</div>
+
+        <div class="step">7. 💡 Business Insights</div>
+        <div class="arrow">⬇</div>
+
+        <div class="step">8. 🎯 Recommendations</div>
+        <div class="arrow">⬇</div>
+
+        <div class="step">9. ✅ Conclusion</div>
+
+    </div>
+</section>
+
+<!-- ANALYSIS -->
+<section>
+    <h2>📊 Key Analysis Areas</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>🎬 Movies vs TV Shows</h3>
+            <p>Compare the distribution of movies and TV shows.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌍 Country Distribution</h3>
+            <p>Identify countries with the highest number of titles.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎭 Genre Analysis</h3>
+            <p>Explore the most common Netflix content genres.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔞 Content Ratings</h3>
+            <p>Analyze content classification and rating distribution.</p>
+        </div>
+
+        <div class="card">
+            <h3>📅 Release Year Analysis</h3>
+            <p>Understand Netflix content trends across release years.</p>
+        </div>
+
+        <div class="card">
+            <h3>⏱️ Movie Duration</h3>
+            <p>Analyze movie running times and duration patterns.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- HOW TO RUN -->
+<section>
+    <h2>🚀 How to Run the Project</h2>
+
+    <ol>
+        <li>Download or clone the project repository.</li>
+        <li>Install the required Python libraries.</li>
+        <li>Open the Jupyter Notebook.</li>
+        <li>Load the Netflix dataset.</li>
+        <li>Run the notebook cells in the correct order.</li>
+        <li>Review the generated visualizations and results.</li>
+    </ol>
+</section>
+
+<!-- INSTALLATION -->
+<section>
+    <h2>📦 Installation</h2>
+
+    <p>Install the required libraries using pip:</p>
+
+<pre>
+pip install pandas numpy matplotlib seaborn
+</pre>
+
+    <p>
+        Make sure Python and Jupyter Notebook are installed
+        before running the project.
+    </p>
+</section>
+
+<!-- OBJECTIVE -->
+<section>
+    <h2>🎯 Project Objective</h2>
+
+    <p>
+        To transform raw Netflix catalogue data into meaningful
+        information through Python-based data analysis.
+    </p>
+
+    <p>
+        The project aims to identify content trends, understand
+        catalogue distribution and generate useful insights
+        through Exploratory Data Analysis.
+    </p>
+</section>
+
+<!-- REFERENCES -->
+<section>
+    <h2>📚 References</h2>
+
+    <ul>
+        <li>
+            <a href="https://www.kaggle.com/datasets/shivamb/netflix-shows"
+               target="_blank">Netflix Dataset - Kaggle</a>
+        </li>
+
+        <li>
+            <a href="https://docs.python.org/3/"
+               target="_blank">Python Documentation</a>
+        </li>
+
+        <li>
+            <a href="https://pandas.pydata.org/docs/"
+               target="_blank">Pandas Documentation</a>
+        </li>
+
+        <li>
+            <a href="https://numpy.org/doc/"
+               target="_blank">NumPy Documentation</a>
+        </li>
+
+        <li>
+            <a href="https://matplotlib.org/stable/"
+               target="_blank">Matplotlib Documentation</a>
+        </li>
+
+        <li>
+            <a href="https://seaborn.pydata.org/"
+               target="_blank">Seaborn Documentation</a>
+        </li>
+    </ul>
+</section>
+
+<!-- AUTHOR -->
+<section>
+    <h2>👨‍💻 Project Information</h2>
+
+    <p><strong>Project:</strong> Netflix Movies and TV Shows – Data Analysis Using Python</p>
+
+    <p><strong>Author:</strong> Karthik Danthinada</p>
+
+    <p><strong>Institute:</strong> Hanominds Learning Technologies</p>
+
+    <p><strong>Project Type:</strong> Exploratory Data Analysis (EDA)</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Designed & Developed By</p>
+
+    <strong>✨ Karthik Danthinada</strong>
+
+    <p>Python | Pandas | NumPy | Matplotlib | Seaborn</p>
+
+    <p>© 2026 Netflix Movies and TV Shows Data Analysis Project</p>
+</footer>
+
+</div>
+
+</body>
+</html>
