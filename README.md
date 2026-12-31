@@ -1,14 +1,19 @@
+
 <div align="center">
 
-# 🎬 Netflix Movies and TV Shows – Data Analysis
+<h1>🎬 Netflix Movies and TV Shows – Data Analysis</h1>
 
-An Exploratory Data Analysis (EDA) project on Netflix Movies and TV Shows using Python. This project focuses on data cleaning, exploration, and visualization to understand content distribution, ratings, release trends, and other patterns in the Netflix catalogue.
+<p>
+  An Exploratory Data Analysis (EDA) project on Netflix Movies and TV Shows using Python. This project focuses on data cleaning, exploration, and visualization to understand content distribution, ratings, release trends, and other patterns in the Netflix catalogue.
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat)
-![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=flat)
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white" alt="Pandas" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=flat" alt="Matplotlib" />
+  <img src="https://img.shields.io/badge/Seaborn-4C72B0?style=flat" alt="Seaborn" />
+</p>
 
 </div>
 
