@@ -63,7 +63,7 @@ The project involves data exploration, data cleaning, manipulation, analysis, an
 - `netflix_titles.csv` – Original dataset.
 - `cleaned_netflix.csv` – Cleaned dataset after data preprocessing.
 
-📋 [View Cleaned Dataset (HTML Preview)](previews/cleaned_netflix_titles.html)
+📋 [View Cleaned Dataset (HTML Preview)](https://karthik11-coder.github.io/Netflix-Data-Analytics/previews/cleaned_netflix_titles.html)
 
 ## 🛠️ Technologies Used
 
